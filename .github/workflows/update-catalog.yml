@@ -1,0 +1,96 @@
+name: Refresh release catalog
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release-catalog
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Refresh release metadata only
+        run: |
+          python3 - <<'PY'
+          import datetime as dt
+          import json
+          import re
+          import urllib.request
+          from pathlib import Path
+          from urllib.parse import unquote
+
+          path = Path('payloads.json')
+          rules = {
+              'kstuff-ng-p2k': ('Pharaoh2k/kstuff-ng-p2k', r'v[0-9.]+-p2k\.[0-9]+', r'kstuff-ng-p2k-([0-9.]+)\.elf'),
+              'openleonidamenu-full': ('jamesst20/OpenLeonidaMenu', r'v[0-9.]+-menu', r'OpenLeonidaMenu-(v[0-9.]+)-[a-fA-F0-9]+\.elf'),
+              'leonida-enhanced-edition': ('lowbit/leonida-enhanced-edition', r'v[0-9.]+', r'leonida-ee\.elf'),
+          }
+
+          def timestamp(value):
+              return dt.datetime.fromisoformat(value.replace('Z', '+00:00'))
+
+          def refresh(entry):
+              repo, tags, names = rules[entry['id']]
+              prefix = f'https://github.com/{repo}/releases/download/'
+              if not entry['url'].startswith(prefix):
+                  raise ValueError('Current URL does not match configured project')
+              old_tag = unquote(entry['url'][len(prefix):].split('/')[0])
+              req = urllib.request.Request(f'https://api.github.com/repos/{repo}/releases?per_page=100', headers={'Accept': 'application/vnd.github+json', 'User-Agent': 'My-Playloads-release-catalog', 'X-GitHub-Api-Version': '2022-11-28'})
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  data = json.load(response)
+              current = next((r for r in data if r.get('tag_name') == old_tag), None)
+              if not current or not current.get('published_at'):
+                  raise ValueError('Current release not found; refusing to guess')
+              candidates = [r for r in data if not r.get('draft') and not r.get('prerelease')
+                            and r.get('published_at') and re.fullmatch(tags, r.get('tag_name', ''))
+                            and timestamp(r['published_at']) > timestamp(current['published_at'])]
+              if not candidates:
+                  return False
+              release = max(candidates, key=lambda r: timestamp(r['published_at']))
+              matches = [a for a in release.get('assets', []) if re.fullmatch(names, a.get('name', ''))]
+              if len(matches) != 1:
+                  raise ValueError('Expected exactly one matching release asset')
+              asset = matches[0]
+              tag, name = release['tag_name'], asset['name']
+              url = asset.get('browser_download_url', '')
+              if url != prefix + tag + '/' + name:
+                  raise ValueError('Unexpected asset URL')
+              digest = asset.get('digest') or ''
+              if not re.fullmatch(r'sha256:[a-fA-F0-9]{64}', digest):
+                  raise ValueError('Missing SHA-256 digest; keeping old entry')
+              version = ('v' + re.fullmatch(names, name).group(1)) if entry['id'] == 'kstuff-ng-p2k' else (tag.removesuffix('-menu') if entry['id'] == 'openleonidamenu-full' else tag)
+              entry.update(filename=name, url=url, source_direct=url, version=version,
+                           last_update=timestamp(release['published_at']).date().isoformat(),
+                           checksum=digest.split(':', 1)[1].lower())
+              return True
+
+          catalog = json.loads(path.read_text(encoding='utf-8'))
+          changed = False
+          for entry in catalog['payloads']:
+              if entry['id'] not in rules:
+                  continue
+              try:
+                  updated = refresh(entry)
+                  changed |= updated
+                  print(entry['id'], 'updated' if updated else 'unchanged')
+              except (OSError, ValueError, KeyError, TypeError) as error:
+                  print(f'::warning::{entry["id"]}: {error}')
+          if changed:
+              path.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          PY
+      - name: Commit only changed catalog
+        run: |
+          if git diff --quiet -- payloads.json; then
+            echo 'No catalog changes'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- payloads.json
+          git commit -m 'Refresh release catalog'
+          git push
