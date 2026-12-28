@@ -19,15 +19,15 @@
     {
       "id": "openleonidamenu-full",
       "name": "OpenLeonidaMenu Full",
-      "filename": "OpenLeonidaMenu-v0.5.1-321cc25d.elf",
-      "url": "https://github.com/jamesst20/OpenLeonidaMenu/releases/download/v0.5.1-menu/OpenLeonidaMenu-v0.5.1-321cc25d.elf",
+      "filename": "OpenLeonidaMenu-v0.6.0-c299cc7b.elf",
+      "url": "https://github.com/jamesst20/OpenLeonidaMenu/releases/download/v0.6-menu/OpenLeonidaMenu-v0.6.0-c299cc7b.elf",
       "source": "https://github.com/jamesst20/OpenLeonidaMenu/releases",
-      "source_direct": "https://github.com/jamesst20/OpenLeonidaMenu/releases/download/v0.5.1-menu/OpenLeonidaMenu-v0.5.1-321cc25d.elf",
+      "source_direct": "https://github.com/jamesst20/OpenLeonidaMenu/releases/download/v0.6-menu/OpenLeonidaMenu-v0.6.0-c299cc7b.elf",
       "description": "Full offline story-mode menu (not developer base).",
       "last_update": "2026-12-28",
-      "version": "v0.5.1",
+      "version": "v0.6",
       "category": "Game Mods",
-      "checksum": "9a9153c6a4f7679ee3ee33d621cbcaa11f0f738d90239506039b7188a615dbde",
+      "checksum": "8d6e2db5b82c12df16c6f7f69f8f290122522124107b98fd31cf87b3514c0e26",
       "icon_key": "e904c1a4eb0f90230034211b1b20825197a5532edc2919d8b44c72d0feac3c71"
     },
     {
