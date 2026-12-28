@@ -1,7 +1,7 @@
 name: Refresh release catalog
 on:
   schedule:
-    - cron: '23 */6 * * *'
+    - cron: '23 */2 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/checkout@v6.0.2
       - name: Refresh release metadata only
         run: |
           python3 - <<'PY'
@@ -34,24 +34,25 @@ jobs:
           def timestamp(value):
               return dt.datetime.fromisoformat(value.replace('Z', '+00:00'))
 
+          def version_tuple(value):
+              return tuple(int(part) for part in re.findall(r'\d+', value.replace('-p2k.', '.')))
+
           def refresh(entry):
               repo, tags, names = rules[entry['id']]
               prefix = f'https://github.com/{repo}/releases/download/'
               if not entry['url'].startswith(prefix):
                   raise ValueError('Current URL does not match configured project')
               old_tag = unquote(entry['url'][len(prefix):].split('/')[0])
+              old_version = version_tuple(entry['version'])
               req = urllib.request.Request(f'https://api.github.com/repos/{repo}/releases?per_page=100', headers={'Accept': 'application/vnd.github+json', 'User-Agent': 'My-Playloads-release-catalog', 'X-GitHub-Api-Version': '2022-11-28'})
               with urllib.request.urlopen(req, timeout=30) as response:
                   data = json.load(response)
-              current = next((r for r in data if r.get('tag_name') == old_tag), None)
-              if not current or not current.get('published_at'):
-                  raise ValueError('Current release not found; refusing to guess')
               candidates = [r for r in data if not r.get('draft') and not r.get('prerelease')
                             and r.get('published_at') and re.fullmatch(tags, r.get('tag_name', ''))
-                            and timestamp(r['published_at']) > timestamp(current['published_at'])]
+                            and (r['tag_name'] == old_tag or version_tuple(r['tag_name']) > old_version)]
               if not candidates:
-                  return False
-              release = max(candidates, key=lambda r: timestamp(r['published_at']))
+                  raise ValueError('No matching stable release found; retaining catalog')
+              release = max(candidates, key=lambda r: (version_tuple(r['tag_name']), timestamp(r['published_at'])))
               matches = [a for a in release.get('assets', []) if re.fullmatch(names, a.get('name', ''))]
               if len(matches) != 1:
                   raise ValueError('Expected exactly one matching release asset')
@@ -64,9 +65,15 @@ jobs:
               if not re.fullmatch(r'sha256:[a-fA-F0-9]{64}', digest):
                   raise ValueError('Missing SHA-256 digest; keeping old entry')
               version = ('v' + re.fullmatch(names, name).group(1)) if entry['id'] == 'kstuff-ng-p2k' else (tag.removesuffix('-menu') if entry['id'] == 'openleonidamenu-full' else tag)
+              if version_tuple(version) != version_tuple(tag) or version_tuple(version) < old_version:
+                  raise ValueError('Release version mismatch or downgrade')
+              checksum = digest.split(':', 1)[1].lower()
+              if entry['url'] == url and entry['checksum'].lower() == checksum and version_tuple(version) == old_version:
+                  return False
+              date = max(timestamp(release['published_at']), timestamp(asset.get('updated_at') or release['published_at'])).date().isoformat()
               entry.update(filename=name, url=url, source_direct=url, version=version,
-                           last_update=timestamp(release['published_at']).date().isoformat(),
-                           checksum=digest.split(':', 1)[1].lower())
+                           last_update=max(entry.get('last_update', ''), date),
+                           checksum=checksum)
               return True
 
           catalog = json.loads(path.read_text(encoding='utf-8'))
