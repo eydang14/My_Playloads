@@ -1,5 +1,6 @@
 {
   "name": "My_Playloads",
+  "icons_url": "icons.json",
   "payloads": [
     {
       "id": "kstuff-ng-p2k",
@@ -12,7 +13,8 @@
       "last_update": "2026-12-28",
       "version": "v1.06.2",
       "category": "Utilities & Tools",
-      "checksum": "defa79131e9d90c3c09c747daf3b88ed976950625d74d81c13cb1dc1681a94ca"
+      "checksum": "defa79131e9d90c3c09c747daf3b88ed976950625d74d81c13cb1dc1681a94ca",
+      "icon_key": "0fa6a39beffaaa7b5910db9a8a72e87bfaeb660f9b0ba7b71422a6aaba207165"
     },
     {
       "id": "openleonidamenu-full",
@@ -25,7 +27,8 @@
       "last_update": "2026-12-28",
       "version": "v0.5.1",
       "category": "Game Mods",
-      "checksum": "9a9153c6a4f7679ee3ee33d621cbcaa11f0f738d90239506039b7188a615dbde"
+      "checksum": "9a9153c6a4f7679ee3ee33d621cbcaa11f0f738d90239506039b7188a615dbde",
+      "icon_key": "e904c1a4eb0f90230034211b1b20825197a5532edc2919d8b44c72d0feac3c71"
     },
     {
       "id": "leonida-enhanced-edition",
@@ -38,7 +41,8 @@
       "last_update": "2026-12-27",
       "version": "v3.2.0",
       "category": "Game Mods",
-      "checksum": "a3afdfca31cf081b0ff9643d6f1944b264168854d8a22241ac92a454c801e14c"
+      "checksum": "a3afdfca31cf081b0ff9643d6f1944b264168854d8a22241ac92a454c801e14c",
+      "icon_key": "e46fe1fbc3b271409dc09c678fe91dcf79196ac69abf9a22272bf94b51c3a8b4"
     }
   ]
 }
