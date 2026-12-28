@@ -1,0 +1,44 @@
+{
+  "name": "My_Playloads",
+  "payloads": [
+    {
+      "id": "kstuff-ng-p2k",
+      "name": "Kstuff-NG P2K",
+      "filename": "kstuff-ng-p2k-1.06.2.elf",
+      "url": "https://github.com/Pharaoh2k/kstuff-ng-p2k/releases/download/v1.06-p2k.2/kstuff-ng-p2k-1.06.2.elf",
+      "source": "https://github.com/Pharaoh2k/kstuff-ng-p2k/releases",
+      "source_direct": "https://github.com/Pharaoh2k/kstuff-ng-p2k/releases/download/v1.06-p2k.2/kstuff-ng-p2k-1.06.2.elf",
+      "description": "Unified PS5 homebrew compatibility payload.",
+      "last_update": "2026-12-28",
+      "version": "v1.06.2",
+      "category": "Utilities & Tools",
+      "checksum": "defa79131e9d90c3c09c747daf3b88ed976950625d74d81c13cb1dc1681a94ca"
+    },
+    {
+      "id": "openleonidamenu-full",
+      "name": "OpenLeonidaMenu Full",
+      "filename": "OpenLeonidaMenu-v0.5.1-321cc25d.elf",
+      "url": "https://github.com/jamesst20/OpenLeonidaMenu/releases/download/v0.5.1-menu/OpenLeonidaMenu-v0.5.1-321cc25d.elf",
+      "source": "https://github.com/jamesst20/OpenLeonidaMenu/releases",
+      "source_direct": "https://github.com/jamesst20/OpenLeonidaMenu/releases/download/v0.5.1-menu/OpenLeonidaMenu-v0.5.1-321cc25d.elf",
+      "description": "Full offline story-mode menu (not developer base).",
+      "last_update": "2026-12-28",
+      "version": "v0.5.1",
+      "category": "Game Mods",
+      "checksum": "9a9153c6a4f7679ee3ee33d621cbcaa11f0f738d90239506039b7188a615dbde"
+    },
+    {
+      "id": "leonida-enhanced-edition",
+      "name": "Leonida Enhanced Edition",
+      "filename": "leonida-ee.elf",
+      "url": "https://github.com/lowbit/leonida-enhanced-edition/releases/download/v3.2.0/leonida-ee.elf",
+      "source": "https://github.com/lowbit/leonida-enhanced-edition/releases",
+      "source_direct": "https://github.com/lowbit/leonida-enhanced-edition/releases/download/v3.2.0/leonida-ee.elf",
+      "description": "Offline story-mode quality of life and display options.",
+      "last_update": "2026-12-27",
+      "version": "v3.2.0",
+      "category": "Game Mods",
+      "checksum": "a3afdfca31cf081b0ff9643d6f1944b264168854d8a22241ac92a454c801e14c"
+    }
+  ]
+}
