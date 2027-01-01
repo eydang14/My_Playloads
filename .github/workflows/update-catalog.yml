@@ -29,6 +29,7 @@ jobs:
               'kstuff-ng-p2k': ('Pharaoh2k/kstuff-ng-p2k', r'v[0-9.]+-p2k\.[0-9]+', r'kstuff-ng-p2k-([0-9.]+)\.elf'),
               'openleonidamenu-full': ('jamesst20/OpenLeonidaMenu', r'v[0-9.]+-menu', r'OpenLeonidaMenu-(v[0-9.]+)-[a-fA-F0-9]+\.elf'),
               'leonida-enhanced-edition': ('lowbit/leonida-enhanced-edition', r'v[0-9.]+', r'leonida-ee\.elf'),
+              'flan-saves': ('0xFlan/flan-saves', r'v[0-9]+(?:\.[0-9]+)+', r'flan-saves\.elf'),
           }
 
           def timestamp(value):
