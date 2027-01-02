@@ -19,15 +19,15 @@
     {
       "id": "openleonidamenu-full",
       "name": "OpenLeonidaMenu Full",
-      "filename": "OpenLeonidaMenu-v0.8.1-f03d22a82.elf",
-      "url": "https://github.com/jamesst20/OpenLeonidaMenu/releases/download/v0.8.1-menu/OpenLeonidaMenu-v0.8.1-f03d22a82.elf",
+      "filename": "OpenLeonidaMenu-v0.8.3-08654e2.elf",
+      "url": "https://github.com/jamesst20/OpenLeonidaMenu/releases/download/v0.8.3-menu/OpenLeonidaMenu-v0.8.3-08654e2.elf",
       "source": "https://github.com/jamesst20/OpenLeonidaMenu/releases",
-      "source_direct": "https://github.com/jamesst20/OpenLeonidaMenu/releases/download/v0.8.1-menu/OpenLeonidaMenu-v0.8.1-f03d22a82.elf",
+      "source_direct": "https://github.com/jamesst20/OpenLeonidaMenu/releases/download/v0.8.3-menu/OpenLeonidaMenu-v0.8.3-08654e2.elf",
       "description": "Full offline story-mode menu (not developer base).",
-      "last_update": "2026-12-31",
-      "version": "v0.8.1",
+      "last_update": "2027-01-01",
+      "version": "v0.8.3",
       "category": "Game Mods",
-      "checksum": "8162cce0c0c7d6e8f9bb1ab5b58c80441ddc3098c2b109f1feacadf328d121b1",
+      "checksum": "15c590a9d68d272b67d9a3426bdfc4d0360528b38923fbab776f63fdf2f26e8e",
       "icon_key": "e904c1a4eb0f90230034211b1b20825197a5532edc2919d8b44c72d0feac3c71"
     },
     {
@@ -48,17 +48,17 @@
       "id": "flan-saves",
       "name": "Flan Saves",
       "filename": "flan-saves.elf",
-      "url": "https://github.com/0xFlan/flan-saves/releases/download/v1.7.1/flan-saves.elf",
+      "url": "https://github.com/0xFlan/flan-saves/releases/download/v1.7.2/flan-saves.elf",
       "description": "Save editor for PS5 and PS4 saves that runs on the console. Installs the Flan Saves app on the home screen and runs the save service it uses. Web UI on port 8082.",
-      "version": "v1.7.1",
-      "last_update": "2026-12-31",
+      "version": "v1.7.2",
+      "last_update": "2027-01-01",
       "category": "Files & Saves",
-      "checksum": "436a1c8ec025ff66668fc2512f8cff5142eca97933bb2aa6a147fc7975c9229e",
+      "checksum": "62a4ef84aa9fab52415935a34e200ef5cbd2283b30ea71ca97baa902cd7974c6",
       "author": "0xFlan",
       "icon_key": "flan-saves",
       "details_url": "https://github.com/0xFlan/flan-saves#readme",
       "source": "https://github.com/0xFlan/flan-saves/releases",
-      "source_direct": "https://github.com/0xFlan/flan-saves/releases/download/v1.7.1/flan-saves.elf"
+      "source_direct": "https://github.com/0xFlan/flan-saves/releases/download/v1.7.2/flan-saves.elf"
     }
   ]
 }
