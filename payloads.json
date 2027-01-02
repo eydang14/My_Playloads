@@ -48,17 +48,17 @@
       "id": "flan-saves",
       "name": "Flan Saves",
       "filename": "flan-saves.elf",
-      "url": "https://github.com/0xFlan/flan-saves/releases/download/v1.7.2/flan-saves.elf",
+      "url": "https://github.com/0xFlan/flan-saves/releases/download/v1.7.3/flan-saves.elf",
       "description": "Save editor for PS5 and PS4 saves that runs on the console. Installs the Flan Saves app on the home screen and runs the save service it uses. Web UI on port 8082.",
-      "version": "v1.7.2",
-      "last_update": "2027-01-01",
+      "version": "v1.7.3",
+      "last_update": "2027-01-02",
       "category": "Files & Saves",
-      "checksum": "62a4ef84aa9fab52415935a34e200ef5cbd2283b30ea71ca97baa902cd7974c6",
+      "checksum": "1c6338f36ab1ec130bef70f2557d060ab654431ea1e184a5a2fc311c0907af4c",
       "author": "0xFlan",
       "icon_key": "flan-saves",
       "details_url": "https://github.com/0xFlan/flan-saves#readme",
       "source": "https://github.com/0xFlan/flan-saves/releases",
-      "source_direct": "https://github.com/0xFlan/flan-saves/releases/download/v1.7.2/flan-saves.elf"
+      "source_direct": "https://github.com/0xFlan/flan-saves/releases/download/v1.7.3/flan-saves.elf"
     }
   ]
 }
